@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 
 const DOMAIN = "https://pseo-site-da0.pages.dev";
+const WORKSPACE = "D:/桌面/智能体协同工作区/workspaces/pseo-site";
 const INPUT_FILE = path.join(WORKSPACE, "input/comparison_data.json");
 const OUTPUT_DIR = path.join(WORKSPACE, "output");
 
