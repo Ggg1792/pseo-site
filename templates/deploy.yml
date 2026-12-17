@@ -1,0 +1,32 @@
+name: Deploy Programmatic SEO Site to Cloudflare Pages
+
+on:
+  push:
+    branches: [ main ]
+  schedule:
+    # 每天凌晨 3:00 自动执行一次批量生成与部署
+    - cron: '0 19 * * *'
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Bun Environment
+        uses: oven-sh/setup-bun@v1
+        with:
+          bun-version: latest
+
+      - name: Run Programmatic SEO Generator
+        run: |
+          bun run scripts/generate.js
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy output --project-name=pseo-tech-audit

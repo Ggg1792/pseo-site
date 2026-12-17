@@ -1,0 +1,74 @@
+[
+  {
+    "slug": "jasper-vs-copy-ai",
+    "tool_a": {
+      "name": "Jasper AI",
+      "category": "AI Marketing Copywriting",
+      "pricing": "$39/mo",
+      "free_trial": "7 Days",
+      "rating": "4.7/5",
+      "best_for": "Enterprise marketing teams and brand campaigns",
+      "pros": ["Extensive enterprise brand voice control", "50+ marketing templates", "Integrated SEO mode with Surfer"],
+      "cons": ["Higher monthly subscription cost", "Steep learning curve for solo users"],
+      "affiliate_url": "https://jasper.ai?fpr=your_affiliate_id"
+    },
+    "tool_b": {
+      "name": "Copy.ai",
+      "category": "AI Content & Workflow Automation",
+      "pricing": "$36/mo",
+      "free_trial": "Free Plan Available",
+      "rating": "4.5/5",
+      "best_for": "Freelancers and automated sales workflows",
+      "pros": ["Generous free tier for starters", "Infostructure automation workflow builder", "Clean and fast interface"],
+      "cons": ["Limited enterprise brand customization", "Output requires manual fact-checking"],
+      "affiliate_url": "https://copy.ai?via=your_affiliate_id"
+    },
+    "verdict": "Choose Jasper AI for large enterprise brand marketing consistency; choose Copy.ai for fast sales workflows and freelance automation.",
+    "faq": [
+      {
+        "q": "Which tool offers a better free trial?",
+        "a": "Copy.ai provides a permanent free plan with monthly credit limits, while Jasper AI offers a 7-day trial requiring credit card entry."
+      },
+      {
+        "q": "Can either tool replace a full-time copywriter?",
+        "a": "Both tools accelerate draft generation by 5x to 10x, but human fact-checking and brand tone alignment remain mandatory."
+      }
+    ]
+  },
+  {
+    "slug": "cursor-vs-windsurf",
+    "tool_a": {
+      "name": "Cursor",
+      "category": "AI Code Editor (VS Code Fork)",
+      "pricing": "$20/mo",
+      "free_trial": "14 Days Pro",
+      "rating": "4.9/5",
+      "best_for": "Developers wanting native VS Code AI agent integration",
+      "pros": ["Flawless VS Code extension compatibility", "Composer multi-file editing", "Claude 3.7 & GPT-4o model choice"],
+      "cons": ["High memory consumption on large codebases", "Subscription required for unlimited fast requests"],
+      "affiliate_url": "https://cursor.com?ref=your_affiliate_id"
+    },
+    "tool_b": {
+      "name": "Windsurf",
+      "category": "AI Agentic IDE",
+      "pricing": "$15/mo",
+      "free_trial": "Free Tier Available",
+      "rating": "4.8/5",
+      "best_for": "Full-stack builders needing proactive AI Cascade flows",
+      "pros": ["Cascade flow handles terminal and code seamlessly", "Slightly cheaper monthly entry cost", "Real-time context synchronization"],
+      "cons": ["Newer ecosystem with fewer community plugins", "Occasional context desync during heavy git merges"],
+      "affiliate_url": "https://codeium.com/windsurf?ref=your_affiliate_id"
+    },
+    "verdict": "Cursor wins on raw multi-file refactoring precision and ecosystem stability. Windsurf excels at autonomous terminal agent execution.",
+    "faq": [
+      {
+        "q": "Is Cursor completely free for open-source developers?",
+        "a": "Cursor has a basic free tier with limited slow model requests. Heavy coding requires the $20 Pro plan."
+      },
+      {
+        "q": "Can I install my existing VS Code plugins in Windsurf?",
+        "a": "Yes, Windsurf is built on the VS Code open-source core and supports the Open VSX / standard extension marketplaces."
+      }
+    ]
+  }
+]
