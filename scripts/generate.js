@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 
-const WORKSPACE = "D:/桌面/智能体协同工作区/workspaces/pseo-site";
+const DOMAIN = "https://pseo-site-da0.pages.dev";
 const INPUT_FILE = path.join(WORKSPACE, "input/comparison_data.json");
 const OUTPUT_DIR = path.join(WORKSPACE, "output");
 
@@ -55,7 +55,7 @@ function renderHTML(item) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${title}</title>
   <meta name="description" content="${desc}">
-  <link rel="canonical" href="https://yourdomain.com/${item.slug}.html">
+  <link rel="canonical" href="${DOMAIN}/${item.slug}.html">
   <script type="application/ld+json">${JSON.stringify(schema)}</script>
   <script type="application/ld+json">${JSON.stringify(faqSchema)}</script>
   <style>
@@ -239,7 +239,7 @@ for (const item of comparisons) {
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${generatedSlugs.map(slug => `  <url>
-    <loc>https://yourdomain.com/${slug}.html</loc>
+    <loc>${DOMAIN}/${slug}.html</loc>
     <lastmod>${new Date().toISOString().split("T")[0]}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -252,7 +252,7 @@ console.log("Generated: sitemap.xml");
 // Generate robots.txt
 const robots = `User-agent: *
 Allow: /
-Sitemap: https://yourdomain.com/sitemap.xml
+Sitemap: ${DOMAIN}/sitemap.xml
 `;
 fs.writeFileSync(path.join(OUTPUT_DIR, "robots.txt"), robots, "utf-8");
 console.log("Generated: robots.txt");
