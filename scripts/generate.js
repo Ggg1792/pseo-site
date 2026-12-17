@@ -56,6 +56,8 @@ function renderHTML(item) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="impact-site-verification" value="afb46a3c-a4db-44ab-9095-d294827803f1">
   <meta name="google-site-verification" content="NtbPWZ3uMuHwkA5on_-7pvNlZ_BWkjuTHUywdFlfN4Q" />
+  <!-- Google AdSense Script Placeholder -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-PENDING_ADSENSE_ID" crossorigin="anonymous"></script>
   <title>${title}</title>
   <meta name="description" content="${desc}">
   <link rel="canonical" href="${DOMAIN}/${item.slug}.html">
@@ -125,11 +127,25 @@ function renderHTML(item) {
     .con { color: var(--red); }
     .faq-item { background: var(--card-bg); padding: 18px; border-radius: 6px; margin-bottom: 14px; border: 1px solid var(--border); }
     .faq-q { font-weight: 600; color: var(--accent); margin-bottom: 6px; }
+    .ad-banner {
+      background: rgba(30, 41, 59, 0.4);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      margin: 28px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
     footer { text-align: center; color: var(--text-muted); font-size: 0.85rem; margin-top: 48px; border-top: 1px solid var(--border); padding-top: 24px; }
   </style>
 </head>
 <body>
   <div class="container">
+    <div class="ad-banner">
+      <!-- Google AdSense Top Responsive Banner Slot -->
+      <span>Sponsored Content / Ad Space</span>
+    </div>
     <header>
       <span class="badge">Updated for 2026</span>
       <h1>${title}</h1>
@@ -250,6 +266,8 @@ function renderIndexHTML(items) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="impact-site-verification" value="afb46a3c-a4db-44ab-9095-d294827803f1">
   <meta name="google-site-verification" content="NtbPWZ3uMuHwkA5on_-7pvNlZ_BWkjuTHUywdFlfN4Q" />
+  <!-- Google AdSense Script Placeholder -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-PENDING_ADSENSE_ID" crossorigin="anonymous"></script>
   <title>${title}</title>
   <meta name="description" content="${desc}">
   <link rel="canonical" href="${DOMAIN}/">
