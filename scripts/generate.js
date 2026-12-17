@@ -55,6 +55,7 @@ function renderHTML(item) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="impact-site-verification" value="afb46a3c-a4db-44ab-9095-d294827803f1">
+  <meta name="google-site-verification" content="NtbPWZ3uMuHwkA5on_-7pvNlZ_BWkjuTHUywdFlfN4Q" />
   <title>${title}</title>
   <meta name="description" content="${desc}">
   <link rel="canonical" href="${DOMAIN}/${item.slug}.html">
@@ -248,6 +249,7 @@ function renderIndexHTML(items) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="impact-site-verification" value="afb46a3c-a4db-44ab-9095-d294827803f1">
+  <meta name="google-site-verification" content="NtbPWZ3uMuHwkA5on_-7pvNlZ_BWkjuTHUywdFlfN4Q" />
   <title>${title}</title>
   <meta name="description" content="${desc}">
   <link rel="canonical" href="${DOMAIN}/">
