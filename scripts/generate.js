@@ -1,8 +1,11 @@
 import fs from "fs";
 import path from "path";
+import { fileURLToPath } from 'node:url';
+import { renderEditorial, VOICE_SLUG } from './editorial.js';
 
 const DOMAIN = "https://pseo-site-da0.pages.dev";
-const WORKSPACE = "D:/桌面/智能体协同工作区/workspaces/pseo-site";
+const WORKSPACE = fileURLToPath(new URL('../', import.meta.url));
+const verification = `<meta name="impact-site-verification" value="afb46a3c-a4db-44ab-9095-d294827803f1"><meta name="google-site-verification" content="NtbPWZ3uMuHwkA5on_-7pvNlZ_BWkjuTHUywdFlfN4Q">`;
 const INPUT_FILE = path.join(WORKSPACE, "input/comparison_data.json");
 const OUTPUT_DIR = path.join(WORKSPACE, "output");
 
@@ -60,7 +63,7 @@ function renderHTML(item) {
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-PENDING_ADSENSE_ID" crossorigin="anonymous"></script>
   <title>${title}</title>
   <meta name="description" content="${desc}">
-  <link rel="canonical" href="${DOMAIN}/${item.slug}.html">
+  <link rel="canonical" href="${DOMAIN}/${item.slug}">
   <script type="application/ld+json">${JSON.stringify(schema)}</script>
   <script type="application/ld+json">${JSON.stringify(faqSchema)}</script>
   <style>
@@ -247,107 +250,21 @@ function renderHTML(item) {
 // Generate pages
 const generatedSlugs = [];
 for (const item of comparisons) {
-  const html = renderHTML(item);
+  const html = item.slug === VOICE_SLUG ? renderEditorial('voice', comparisons, DOMAIN, verification) : renderHTML(item);
   const outPath = path.join(OUTPUT_DIR, `${item.slug}.html`);
   fs.writeFileSync(outPath, html, "utf-8");
   generatedSlugs.push(item.slug);
   console.log(`Generated: ${item.slug}.html`);
 }
 
-// Generate index.html (Homepage directory)
-function renderIndexHTML(items) {
-  const title = "TechAudit Daily - 2026 AI & Developer Tools Head-to-Head Comparisons";
-  const desc = "Comprehensive software comparisons, pricing breakdowns, and feature reviews. Helping developers and teams pick the right tool.";
-  
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="impact-site-verification" value="afb46a3c-a4db-44ab-9095-d294827803f1">
-  <meta name="google-site-verification" content="NtbPWZ3uMuHwkA5on_-7pvNlZ_BWkjuTHUywdFlfN4Q" />
-  <!-- Google AdSense Script Placeholder -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-PENDING_ADSENSE_ID" crossorigin="anonymous"></script>
-  <title>${title}</title>
-  <meta name="description" content="${desc}">
-  <link rel="canonical" href="${DOMAIN}/">
-  <style>
-    :root {
-      --bg: #0f172a;
-      --card-bg: #1e293b;
-      --text: #f8fafc;
-      --text-muted: #94a3b8;
-      --accent: #38bdf8;
-      --border: #334155;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      padding: 32px 16px;
-    }
-    .container { max-width: 860px; margin: 0 auto; }
-    header { text-align: center; margin-bottom: 40px; }
-    h1 { font-size: 2.2rem; margin-bottom: 12px; }
-    .subtitle { color: var(--text-muted); font-size: 1.05rem; }
-    .grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 24px; }
-    .card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 20px;
-      text-decoration: none;
-      color: inherit;
-      transition: border-color 0.2s, transform 0.2s;
-      display: block;
-    }
-    .card:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
-    }
-    .card h2 { font-size: 1.3rem; margin-bottom: 8px; color: var(--accent); }
-    .card p { color: var(--text-muted); font-size: 0.95rem; }
-    footer { text-align: center; color: var(--text-muted); font-size: 0.85rem; margin-top: 60px; border-top: 1px solid var(--border); padding-top: 24px; }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <header>
-      <h1>TechAudit Daily</h1>
-      <p class="subtitle">${desc}</p>
-    </header>
-
-    <div class="grid">
-      ${items.map(item => `
-      <a class="card" href="/${item.slug}.html">
-        <h2>${item.tool_a.name} vs ${item.tool_b.name}</h2>
-        <p>${item.verdict}</p>
-      </a>`).join("")}
-    </div>
-
-    <footer>
-      <p>© 2026 TechAudit Daily. Unbiased reviews and software breakdowns. Affiliate disclosure: links may earn us a commission.</p>
-    </footer>
-  </div>
-</body>
-</html>`;
-}
-
 // Write index.html
-fs.writeFileSync(path.join(OUTPUT_DIR, "index.html"), renderIndexHTML(comparisons), "utf-8");
+fs.writeFileSync(path.join(OUTPUT_DIR, "index.html"), renderEditorial('home', comparisons, DOMAIN, verification), "utf-8");
 console.log("Generated: index.html");
 
 // Generate sitemap.xml
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${generatedSlugs.map(slug => `  <url>
-    <loc>${DOMAIN}/${slug}.html</loc>
-    <lastmod>${new Date().toISOString().split("T")[0]}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>`).join("\n")}
+${['/', ...generatedSlugs.map(slug => `/${slug}`)].map(route => `  <url><loc>${DOMAIN}${route}</loc></url>`).join("\n")}
 </urlset>`;
 
 fs.writeFileSync(path.join(OUTPUT_DIR, "sitemap.xml"), sitemap, "utf-8");

@@ -1,7 +1,10 @@
 import fs from "fs";
 import path from "path";
+import { fileURLToPath } from 'node:url';
+import { VOICE_SLUG } from './editorial.js';
 
-const WORKSPACE = "D:/桌面/智能体协同工作区/workspaces/pseo-site";
+const WORKSPACE = fileURLToPath(new URL('../', import.meta.url));
+const DOMAIN = 'https://pseo-site-da0.pages.dev';
 const INPUT_FILE = path.join(WORKSPACE, "input/comparison_data.json");
 const OUTPUT_DIR = path.join(WORKSPACE, "output");
 
@@ -72,10 +75,12 @@ data.forEach(item => {
     return;
   }
   const content = fs.readFileSync(htmlPath, "utf-8");
-  if (!content.includes('application/ld+json')) {
-    error(`Schema markup missing in ${item.slug}.html`);
+  if (!content.includes(`<link rel="canonical" href="${DOMAIN}/${item.slug}">`)) {
+    error(`Canonical URL mismatch in ${item.slug}.html`);
   }
-  if (!content.includes(item.tool_a.name) || !content.includes(item.tool_b.name)) {
+  if (item.slug === VOICE_SLUG) {
+    if (!content.includes('rel="sponsored nofollow noopener"') || !content.includes(item.tool_a.affiliate_url) || !content.includes('Affiliate disclosure:') || !content.includes('Historical comparison') || content.includes('PENDING_ADSENSE_ID')) error('Voice migration page validation failed');
+  } else if (!content.includes('application/ld+json') || !content.includes(item.tool_a.name) || !content.includes(item.tool_b.name)) {
     error(`Tool names missing in rendered HTML: ${item.slug}.html`);
   }
 });
@@ -85,7 +90,14 @@ const sitemapPath = path.join(OUTPUT_DIR, "sitemap.xml");
 const robotsPath = path.join(OUTPUT_DIR, "robots.txt");
 
 if (!fs.existsSync(sitemapPath)) error("sitemap.xml missing");
+else {
+  const actual = [...fs.readFileSync(sitemapPath, 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+  const expected = new Set([`${DOMAIN}/`, ...data.map(item=>`${DOMAIN}/${item.slug}`)]);
+  if (actual.length !== expected.size || new Set(actual).size !== expected.size || actual.some(u=>!expected.has(u))) error('Sitemap routes do not match the canonical pages');
+}
 if (!fs.existsSync(robotsPath)) error("robots.txt missing");
+const home = fs.readFileSync(path.join(OUTPUT_DIR,'index.html'),'utf8');
+if (!home.includes(`<link rel="canonical" href="${DOMAIN}/">`) || data.some(item=>!home.includes(`href="/${item.slug}"`)) || !home.includes('google-site-verification') || home.includes('PENDING_ADSENSE_ID')) error('Homepage validation failed');
 
 if (hasError) {
   console.error("\n❌ Validation failed. Please fix the above errors.");
