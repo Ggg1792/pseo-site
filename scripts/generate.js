@@ -250,7 +250,7 @@ function renderHTML(item) {
 // Generate pages
 const generatedSlugs = [];
 for (const item of comparisons) {
-  const html = item.slug === VOICE_SLUG ? renderEditorial('voice', comparisons, DOMAIN, verification) : hasEditorialGuide(item.slug) ? renderEditorial(item.slug, comparisons, DOMAIN, verification) : renderHTML(item);
+  const html = item.slug === VOICE_SLUG ? renderEditorial('voice', comparisons, DOMAIN, verification) : renderEditorial(item.slug, comparisons, DOMAIN, verification);
   const outPath = path.join(OUTPUT_DIR, `${item.slug}.html`);
   fs.writeFileSync(outPath, html, "utf-8");
   generatedSlugs.push(item.slug);
