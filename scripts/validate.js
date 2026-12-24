@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from 'node:url';
-import { VOICE_SLUG } from './editorial.js';
+import { VOICE_SLUG, hasEditorialGuide } from './editorial.js';
 
 const WORKSPACE = fileURLToPath(new URL('../', import.meta.url));
 const DOMAIN = 'https://pseo-site-da0.pages.dev';
@@ -80,6 +80,8 @@ data.forEach(item => {
   }
   if (item.slug === VOICE_SLUG) {
     if (!content.includes('rel="sponsored nofollow noopener"') || !content.includes(item.tool_a.affiliate_url) || !content.includes('Affiliate disclosure:') || !content.includes('Historical comparison') || content.includes('PENDING_ADSENSE_ID')) error('Voice migration page validation failed');
+  } else if (hasEditorialGuide(item.slug)) {
+    if (!content.includes('Run the same pilot in both tools') || !content.includes('Vendor sources checked') || /your_affiliate_id|PENDING_ADSENSE_ID|Community Rating|reviewRating/.test(content)) error(`Editorial guide validation failed: ${item.slug}`);
   } else if (!content.includes('application/ld+json') || !content.includes(item.tool_a.name) || !content.includes(item.tool_b.name)) {
     error(`Tool names missing in rendered HTML: ${item.slug}.html`);
   }
