@@ -261,6 +261,10 @@ for (const item of comparisons) {
 fs.writeFileSync(path.join(OUTPUT_DIR, "index.html"), renderEditorial('home', comparisons, DOMAIN, verification), "utf-8");
 console.log("Generated: index.html");
 
+// A top-level 404 page disables Cloudflare Pages' SPA fallback for unknown URLs.
+fs.copyFileSync(path.join(WORKSPACE, "templates/404.html"), path.join(OUTPUT_DIR, "404.html"));
+console.log("Generated: 404.html");
+
 // Generate sitemap.xml
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
